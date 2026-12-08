@@ -1,0 +1,4 @@
+DỮ LIỆU NHÂN TẠO — K01
+# Nguồn HTTP mẫu
+
+Nguồn minh họa tự viết. HTTP có request và response. Không có URL thật.

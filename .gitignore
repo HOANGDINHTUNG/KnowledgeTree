@@ -1,0 +1,22 @@
+# Generated agent runtime and local credentials
+.agentsroom/
+.claude/
+.mcp.json
+.codex/
+.env
+.env.*
+!.env.example
+
+# Build, dependencies and local outputs
+node_modules/
+dist/
+out/
+release/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# Operator receipts contain machine-local account/project metadata
+docs/planning/AGENTSROOM-RECEIPTS.json
+docs/planning/AGENTSROOM-VERIFICATION.json

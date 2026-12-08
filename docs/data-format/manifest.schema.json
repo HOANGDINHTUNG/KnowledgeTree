@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KnowledgeTree package manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packageVersion", "schema_version", "workspace", "files"],
+  "properties": {
+    "packageVersion": {"const": 1},
+    "schema_version": {"const": 1},
+    "workspace": {"type": "object", "required": ["id", "schema_version"], "properties": {"id": {"type": "string", "minLength": 1}, "schema_version": {"const": 1}}},
+    "files": {
+      "type": "array", "maxItems": 998,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "byte_size", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 240},
+          "byte_size": {"type": "integer", "minimum": 0, "maximum": 52428800},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    }
+  }
+}

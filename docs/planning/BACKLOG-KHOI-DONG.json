@@ -1,0 +1,355 @@
+{
+  "project": "KnowledgeTree",
+  "projectId": "proj-1796741935199-3xodoh",
+  "root": "C:/Users/Admin/Documents/KnowledgeTree",
+  "executionPolicy": "K01 chạy team messaging nhiều agent: coordinator → Product/Architect/QA chỉ đọc song song → Integrator ghi duy nhất → Final QA độc lập. Không tự chạy K02–K16; tối đa hai lượt/node.",
+  "tasks": [
+    {
+      "code": "K01",
+      "title": "Chốt workflow alpha và bộ mẫu tiếng Việt",
+      "phase": "M0",
+      "role": "pm",
+      "type": "docs",
+      "deps": [],
+      "paths": "docs/product/, docs/architecture-draft/, docs/coordination/, tests/fixtures/knowledge-tree/, tests/kickoff/, scripts/qa/",
+      "outputs": [
+        "docs/product/ALPHA-WORKFLOW.md",
+        "tests/fixtures/knowledge-tree/manifest.json",
+        "docs/product/K01-HANDOFF.md",
+        "docs/architecture-draft/DATA-IPC-DRAFT.md",
+        "scripts/qa/validate-kickoff.mjs",
+        "tests/kickoff/*.test.mjs",
+        "docs/coordination/INTEGRATION-REPORT.md"
+      ],
+      "criteria": [
+        "Định nghĩa persona người tự học Backend để làm dự án; mô tả từng bước nguồn → ghi chú → cây/liên kết → tìm lại → công việc áp dụng.",
+        "Bộ mẫu nhân tạo được ghi nhãn rõ, có tiếng Việt đ/Đ, NFC/NFD, tiêu đề trùng, wikilink mơ hồ, liên kết hỏng và attachment vô hại; có expected results.",
+        "Tách alpha bắt buộc, beta AI và ngoài phạm vi; không tự sửa kế hoạch gốc hoặc mở rộng tính năng.",
+        "Liệt kê giả định và câu hỏi cần người dùng quyết định; có hướng dẫn bàn giao cho K02/K03."
+      ],
+      "tests": "Kiểm tra manifest JSON đọc được; xác nhận mọi đường dẫn fixture tồn tại; đối chiếu expected results và báo số mẫu thực tế. Chưa có app nên không tuyên bố E2E hay IME đã pass."
+    },
+    {
+      "code": "K02",
+      "title": "ADR dữ liệu chuẩn và hợp đồng IPC an toàn",
+      "phase": "M0",
+      "role": "architect",
+      "type": "docs",
+      "deps": [
+        "K01"
+      ],
+      "paths": "docs/adr/, docs/contracts/",
+      "outputs": [
+        "docs/adr/0001-storage-and-security.md",
+        "docs/contracts/domain-and-ipc.md"
+      ],
+      "criteria": [
+        "SQLite là nguồn chuẩn; ID ổn định; parent_id và Task.project_id có một nơi ghi; graph dẫn xuất.",
+        "Định nghĩa 6 kiểu node, edge, revision, source/citation và lỗi IPC; quy tắc transaction, xóa mềm, kiểm tra chu trình.",
+        "Renderer không có filesystem/shell tùy ý; tắt nodeIntegration, bật contextIsolation/sandbox và validate IPC.",
+        "Chốt ranh giới schema trước khi tách UI/core; export không đồng nghĩa sửa live vault Obsidian."
+      ],
+      "tests": "Rà lại tạo/sửa/đổi tên/xóa/restore và nguồn đổi phiên bản bằng ví dụ; mọi IPC command có input/output/error và quyền rõ."
+    },
+    {
+      "code": "K03",
+      "title": "Spike editor tiếng Việt và round-trip dữ liệu",
+      "phase": "M0",
+      "role": "frontend",
+      "type": "test",
+      "deps": [
+        "K02"
+      ],
+      "paths": "spikes/editor-ime/, spikes/roundtrip/, docs/spikes/",
+      "outputs": [
+        "docs/spikes/editor-ime.md",
+        "docs/spikes/roundtrip.md",
+        "Bản spike chạy được và lệnh tái hiện"
+      ],
+      "criteria": [
+        "Thử editor trên Windows với composition, undo, autosave và mở lại; phân biệt kiểm tra tự động với gõ IME thật.",
+        "Dùng bộ mẫu K01 để chứng minh ID/nội dung/quan hệ không mất khi export rồi import.",
+        "Ghi rõ test fail, chưa kiểm tra và đánh đổi; không triển khai toàn sản phẩm trong spike."
+      ],
+      "tests": "Chạy bộ kiểm tra spike, lưu lệnh/output/môi trường; gõ Telex/VNI thật hoặc đánh dấu chưa xác minh nếu không có bộ gõ."
+    },
+    {
+      "code": "K04",
+      "title": "Workspace SQLite, migration và backup/restore",
+      "phase": "M1",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K03"
+      ],
+      "paths": "src/main/storage/, src/main/workspace/, tests/storage/",
+      "outputs": [
+        "Workspace service và migration đầu",
+        "Bộ backup/restore và test failure recovery"
+      ],
+      "criteria": [
+        "Tạo/mở workspace, schema version và transaction hoạt động ngoại tuyến.",
+        "Backup nhất quán; restore sang workspace khác; migration lỗi không phá bản sao cũ.",
+        "Không ghi ngoài workspace được chọn; báo lỗi disk/permission rõ."
+      ],
+      "tests": "Unit/integration: create/open/restart, rollback, backup→restore, migration lỗi có phục hồi."
+    },
+    {
+      "code": "K05",
+      "title": "Node CRUD, revisions và xóa mềm",
+      "phase": "M1",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K04"
+      ],
+      "paths": "src/main/nodes/, src/shared/contracts/, tests/nodes/",
+      "outputs": [
+        "Node commands và revision history",
+        "Kiểm thử ID/transaction/xóa mềm"
+      ],
+      "criteria": [
+        "6 loại node theo contract, ID không đổi khi rename/move.",
+        "Sửa tạo revision; thùng rác khôi phục được; không tạo bản sao nội dung cho view.",
+        "Validate input và transaction không để dữ liệu dở dang."
+      ],
+      "tests": "Unit/integration CRUD, rename, version conflict, restart, trash/restore và invalid command."
+    },
+    {
+      "code": "K06",
+      "title": "Markdown editor, autosave và recovery tiếng Việt",
+      "phase": "M1",
+      "role": "frontend",
+      "type": "feature",
+      "deps": [
+        "K05"
+      ],
+      "paths": "src/renderer/editor/, src/renderer/workspace/, tests/editor/",
+      "outputs": [
+        "Lát cắt tạo→sửa→lưu→mở lại",
+        "Kiểm thử editor/IME và recovery"
+      ],
+      "criteria": [
+        "Editor gọi IPC đã chốt, báo trạng thái lưu đúng và mở lại giữ nguyên nội dung.",
+        "Composition không mất/nhân đôi dấu; undo không ghi đè dữ liệu mới.",
+        "Markdown preview sanitize, không thực thi script hoặc tự tải tài nguyên ngoài."
+      ],
+      "tests": "Component + E2E autosave/restart; test composition, NFC/NFD; manual IME evidence riêng."
+    },
+    {
+      "code": "K07",
+      "title": "Cây chủ đề, shortcuts và kiểm tra chu trình",
+      "phase": "M1",
+      "role": "frontend",
+      "type": "feature",
+      "deps": [
+        "K06"
+      ],
+      "paths": "src/renderer/tree/, src/main/tree/, tests/tree/",
+      "outputs": [
+        "Tree/Inbox có keyboard navigation",
+        "Cycle validation và shortcuts"
+      ],
+      "criteria": [
+        "Expand/collapse/rename/move, Inbox và shortcut mở cùng ID.",
+        "Không cho move vào chính nó/hậu duệ; validate ở core không chỉ UI.",
+        "Đổi parent không tạo cạnh containment trùng; focus/keyboard dùng được."
+      ],
+      "tests": "Unit cycle + component keyboard + E2E move/rename/restart và shortcut identity."
+    },
+    {
+      "code": "K08",
+      "title": "Nhập Markdown/TXT/PDF text và attachment an toàn",
+      "phase": "M1",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K06"
+      ],
+      "paths": "src/main/import/, src/main/attachments/, tests/import/",
+      "outputs": [
+        "Import pipeline có báo cáo",
+        "Fixture ambiguity/duplicate/unsafe path"
+      ],
+      "criteria": [
+        "Giữ nguyên tệp nguồn, xử lý frontmatter/link cơ bản; unsupported syntax và PDF scan có cảnh báo.",
+        "Tên trùng/wikilink mơ hồ không tự nối sai; nhập lặp báo duplicate.",
+        "Chặn path traversal, tệp quá lớn, zip bomb; tác vụ nặng không khóa editor."
+      ],
+      "tests": "Integration bằng K01 fixtures; unsafe paths, PDF lỗi/scan, duplicate và cancellation."
+    },
+    {
+      "code": "K09",
+      "title": "Tìm từ khóa có dấu/không dấu và bộ lọc",
+      "phase": "M1",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K06"
+      ],
+      "paths": "src/main/search/, src/renderer/search/, tests/search/",
+      "outputs": [
+        "SQLite FTS5 và chỉ mục tiếng Việt",
+        "Search UI có bộ lọc"
+      ],
+      "criteria": [
+        "NFC/NFD và đ/Đ tìm đúng danh sách expected; giữ nội dung gốc.",
+        "Lọc theo type/topic/project; index có thể xây lại.",
+        "Ghi p95 trên workload và phần cứng thật, mục tiêu dưới 500 ms không coi là đã đạt trước đo."
+      ],
+      "tests": "Corpus query expected-set tests; rebuild index; benchmark 10.000 notes với workload công bố."
+    },
+    {
+      "code": "K10",
+      "title": "Quan hệ có kiểu, backlinks và local graph",
+      "phase": "M1",
+      "role": "frontend",
+      "type": "feature",
+      "deps": [
+        "K07"
+      ],
+      "paths": "src/main/edges/, src/renderer/relations/, src/renderer/graph/, tests/edges/",
+      "outputs": [
+        "Typed edge commands/backlinks",
+        "Local graph giới hạn và list tương đương"
+      ],
+      "criteria": [
+        "Containment lấy từ parent_id, không có hai nơi ghi; related không hiển thị thành nhân quả.",
+        "Graph chỉ local 1–2 hops, tối đa 300 nodes; có bộ lọc và danh sách.",
+        "Dangling edges, rename/delete/restore xử lý theo contract."
+      ],
+      "tests": "Unit edge invariants + E2E identity/backlinks; kiểm tra graph không khóa editor."
+    },
+    {
+      "code": "K11",
+      "title": "Dự án/công việc gắn với ghi chú và nguồn",
+      "phase": "M1",
+      "role": "fullstack",
+      "type": "feature",
+      "deps": [
+        "K09",
+        "K10"
+      ],
+      "paths": "src/main/tasks/, src/renderer/projects/, tests/projects/",
+      "outputs": [
+        "Project detail và task list tối thiểu",
+        "Liên kết nguồn/ghi chú/quyết định"
+      ],
+      "criteria": [
+        "Từ ghi chú tạo hoặc gắn task vào dự án, cùng ID và nguồn.",
+        "Task.project_id là nguồn chuẩn; hạn tùy chọn, trạng thái đơn giản.",
+        "Không mở rộng thành Jira/CRM/lịch; hoàn thành workflow K01."
+      ],
+      "tests": "E2E note→project→task→status→restart và cập nhật kiến thức dùng chung."
+    },
+    {
+      "code": "K12",
+      "title": "Export package và kiểm thử re-import đầy đủ",
+      "phase": "M1",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K08",
+        "K11"
+      ],
+      "paths": "src/main/export/, tests/roundtrip/, docs/data-format/",
+      "outputs": [
+        "Markdown export và full-fidelity package",
+        "Schema manifest và round-trip tests"
+      ],
+      "criteria": [
+        "Gói đầy đủ giữ ID/content/edges/tasks/revisions/attachment refs; schema version rõ.",
+        "Xuất Markdown dễ đọc có công bố giới hạn; không hứa live-vault compatibility.",
+        "Re-import không mất cấu trúc, báo trùng/xung đột; kiểm tra đường dẫn an toàn."
+      ],
+      "tests": "Round-trip equality bằng fixture K01 và corpus bổ sung, byte/content assertions; missing attachment và package độc hại."
+    },
+    {
+      "code": "K13",
+      "title": "Nghiệm thu alpha E2E, offline và dữ liệu bền",
+      "phase": "M1",
+      "role": "qa",
+      "type": "test",
+      "deps": [
+        "K12"
+      ],
+      "paths": "tests/e2e/, docs/releases/alpha/, docs/qa/",
+      "outputs": [
+        "Alpha acceptance report",
+        "Bản Windows thử nghiệm và hướng dẫn"
+      ],
+      "criteria": [
+        "Chạy trọn nguồn→note→tree/link→search→task→export/restore không AI.",
+        "Ngắt mạng vẫn làm lõi; kiểm tra traffic không telemetry/tải nền.",
+        "Autosave/restart, restore và migration recovery pass; ghi giới hạn, benchmark thật.",
+        "Có tác vụ thử với người dùng và baseline; chưa hứa ưu việt khi chưa đo."
+      ],
+      "tests": "Full unit/integration/E2E; manual Windows IME; offline/network capture; restore và packaging smoke."
+    },
+    {
+      "code": "K14",
+      "title": "Source chunks, revisions và provenance cho retrieval",
+      "phase": "M2",
+      "role": "backend",
+      "type": "feature",
+      "deps": [
+        "K13"
+      ],
+      "paths": "src/main/sources/, src/main/retrieval/, tests/citations/",
+      "outputs": [
+        "Source/chunk/citation repository",
+        "Citation resolver theo revision"
+      ],
+      "criteria": [
+        "Citation gắn immutable source revision + excerpt + locator; đổi nguồn không retarget âm thầm.",
+        "Retrieval chỉ trong scope; embedding cloud là data export cần consent.",
+        "Có bài test nguồn vắng/mâu thuẫn và malicious document instructions."
+      ],
+      "tests": "Resolver tests với source update/delete, Unicode offset; retrieval scope/absence/conflict tests."
+    },
+    {
+      "code": "K15",
+      "title": "AI Q&A có nguồn, duyệt đề xuất và kiểm soát chi phí",
+      "phase": "M2",
+      "role": "fullstack",
+      "type": "feature",
+      "deps": [
+        "K14"
+      ],
+      "paths": "src/main/ai/, src/renderer/ai-review/, tests/ai/",
+      "outputs": [
+        "Q&A có citations và thiếu bằng chứng",
+        "Consent, budget, proposal diff/undo"
+      ],
+      "criteria": [
+        "AI mặc định tắt; chọn provider/scope/budget trước cloud chat và embedding; hủy không ảnh hưởng core.",
+        "Câu trả lời mở đúng source/revision và không bịa khi thiếu dữ liệu.",
+        "Đề xuất phải duyệt trước ghi; diff/undo; tài liệu không có quyền chạy tool.",
+        "Không lưu khóa trong note/log; không tự email/publish/shell."
+      ],
+      "tests": "Provider adapter giả lập được ghi nhãn test; integration consent/scope/budget/cancel; human-reviewed citation support set."
+    },
+    {
+      "code": "K16",
+      "title": "Đánh giá bảo mật/AI/hiệu năng và beta Windows",
+      "phase": "M2",
+      "role": "qa",
+      "type": "test",
+      "deps": [
+        "K15"
+      ],
+      "paths": "tests/security/, tests/performance/, docs/releases/beta/",
+      "outputs": [
+        "Security/performance/AI evaluation reports",
+        "Gói beta Windows có release notes"
+      ],
+      "criteria": [
+        "Đánh giá người thật nguồn có hỗ trợ kết luận, kể cả thiếu/mâu thuẫn/prompt injection.",
+        "Regression restore/migration/import safety/IPC/CSP/offline; không suy diễn hiểu biết %.",
+        "Đo workload 10.000 notes/50.000 edges trên cấu hình rõ; báo số đo và nợ còn lại.",
+        "Có gói cài chạy thử, hướng dẫn export/restore, giới hạn và tiêu chí go/no-go."
+      ],
+      "tests": "Full regression + security cases + measured benchmarks + installer smoke + user validation; không lấy output tự báo của agent làm bằng chứng duy nhất."
+    }
+  ]
+}

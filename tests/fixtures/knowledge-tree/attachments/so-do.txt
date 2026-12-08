@@ -1,0 +1,2 @@
+DỮ LIỆU NHÂN TẠO — K01
+Client -> HTTP -> Backend

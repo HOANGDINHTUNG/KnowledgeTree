@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "label": "DỮ LIỆU NHÂN TẠO — K01",
+  "records": [
+    {
+      "id": "f01",
+      "type": "topic",
+      "title": "Học Backend",
+      "path": "nodes/f01.md",
+      "unicodeForm": "NFC",
+      "parentId": null,
+      "projectId": null
+    },
+    {
+      "id": "f02",
+      "type": "source",
+      "title": "Nguồn HTTP mẫu",
+      "path": "nodes/f02.txt",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f03",
+      "type": "note",
+      "title": "Đường dẫn API",
+      "path": "nodes/f03.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f04",
+      "type": "note",
+      "title": "Đường dẫn API",
+      "path": "nodes/f04.md",
+      "unicodeForm": "NFD",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f05",
+      "type": "note",
+      "title": "Xác thực",
+      "path": "nodes/auth-session/f05.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f06",
+      "type": "note",
+      "title": "Xác thực",
+      "path": "nodes/auth-token/f06.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f07",
+      "type": "note",
+      "title": "REST API",
+      "path": "nodes/f07.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f08",
+      "type": "question",
+      "title": "Khi nào chọn session?",
+      "path": "nodes/f08.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f09",
+      "type": "project",
+      "title": "Dự án Backend mẫu",
+      "path": "nodes/f09.md",
+      "unicodeForm": "NFC",
+      "parentId": null,
+      "projectId": null
+    },
+    {
+      "id": "f10",
+      "type": "task",
+      "title": "Thiết kế đăng nhập",
+      "path": "nodes/f10.md",
+      "unicodeForm": "NFC",
+      "parentId": "f09",
+      "projectId": "f09"
+    },
+    {
+      "id": "f11",
+      "type": "note",
+      "title": "đ và Đ trong dữ liệu",
+      "path": "nodes/f11.md",
+      "unicodeForm": "NFC",
+      "parentId": "f01",
+      "projectId": null
+    },
+    {
+      "id": "f12",
+      "type": "note",
+      "title": "Ghi chú rỗng",
+      "path": "nodes/f12.md",
+      "unicodeForm": "NFC",
+      "parentId": null,
+      "projectId": null
+    }
+  ],
+  "attachments": [
+    {
+      "id": "a01",
+      "path": "attachments/so-do.txt",
+      "mediaType": "text/plain",
+      "synthetic": true
+    }
+  ],
+  "links": [
+    {
+      "fromId": "f07",
+      "raw": "[[Xác thực]]",
+      "status": "ambiguous",
+      "candidateIds": [
+        "f05",
+        "f06"
+      ],
+      "targetId": null
+    },
+    {
+      "fromId": "f07",
+      "raw": "[[Chưa tồn tại]]",
+      "status": "broken",
+      "candidateIds": [],
+      "targetId": null
+    },
+    {
+      "fromId": "f07",
+      "raw": "[Nguồn](f02.txt)",
+      "status": "resolved",
+      "candidateIds": [
+        "f02"
+      ],
+      "targetId": "f02"
+    },
+    {
+      "fromId": "f07",
+      "raw": "[Sơ đồ](../attachments/so-do.txt)",
+      "status": "resolved",
+      "candidateIds": [
+        "a01"
+      ],
+      "targetId": "a01"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "text": "Đường dẫn API",
+      "mode": "canonical",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f03",
+        "f04"
+      ]
+    },
+    {
+      "id": "q02",
+      "text": "Đường dẫn API",
+      "mode": "canonical",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f03",
+        "f04"
+      ]
+    },
+    {
+      "id": "q03",
+      "text": "duong dan api",
+      "mode": "folded",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f03",
+        "f04"
+      ]
+    },
+    {
+      "id": "q04",
+      "text": "ĐƯỜNG DẪN API",
+      "mode": "canonical",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f03",
+        "f04"
+      ]
+    },
+    {
+      "id": "q05",
+      "text": "xac thuc",
+      "mode": "folded",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f05",
+        "f06"
+      ]
+    },
+    {
+      "id": "q06",
+      "text": "đ và Đ",
+      "mode": "canonical",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f11"
+      ]
+    },
+    {
+      "id": "q07",
+      "text": "d va d",
+      "mode": "folded",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": [
+        "f11"
+      ]
+    },
+    {
+      "id": "q08",
+      "text": "không có kết quả",
+      "mode": "folded",
+      "fields": [
+        "title"
+      ],
+      "filters": {},
+      "expectedIds": []
+    },
+    {
+      "id": "q09",
+      "text": "backend",
+      "mode": "folded",
+      "fields": [
+        "title"
+      ],
+      "filters": {
+        "type": "project"
+      },
+      "expectedIds": [
+        "f09"
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "đăng nhập",
+      "mode": "canonical",
+      "fields": [
+        "title"
+      ],
+      "filters": {
+        "type": "task",
+        "projectId": "f09"
+      },
+      "expectedIds": [
+        "f10"
+      ]
+    }
+  ],
+  "expected": {
+    "recordCount": 12,
+    "attachmentCount": 1,
+    "fileCount": 13
+  }
+}

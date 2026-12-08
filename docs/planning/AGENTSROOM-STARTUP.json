@@ -1,0 +1,65 @@
+{
+  "run": {
+    "runId": "run-1796742641203-ex27q5",
+    "status": "running",
+    "awaitingFinalization": false,
+    "awaitingUser": false,
+    "stalled": null,
+    "currentStep": {
+      "nodeId": "product",
+      "role": "pm",
+      "cycle": 1,
+      "startedAt": "2026-12-08T15:12:25.812Z"
+    },
+    "startedAt": "2026-12-08T15:10:41.204Z",
+    "endedAt": null,
+    "triggeredBy": {
+      "kind": "mcp"
+    },
+    "endedBy": null,
+    "budgetAlert": null,
+    "progress": null,
+    "workspaceCwd": "C:\\Users\\Admin\\Documents\\KnowledgeTree"
+  },
+  "members": [
+    {
+      "id": "agent-1796742641512-b2iqb0",
+      "name": "Coordinator",
+      "role": "fullstack",
+      "status": "offline",
+      "teamName": "KnowledgeTree — Nhóm khởi động & kiểm chứng"
+    },
+    {
+      "id": "agent-1796742745951-t7hx0t",
+      "name": "Product",
+      "role": "pm",
+      "status": "busy",
+      "sessionTitle": "Product · K01 — Chốt workflow alpha và bộ mẫu tiếng Việt",
+      "teamName": "KnowledgeTree — Nhóm khởi động & kiểm chứng",
+      "busySince": "2026-12-08T15:12:39.745Z"
+    },
+    {
+      "id": "agent-1796742746074-2rpjpl",
+      "name": "Architect",
+      "role": "architect",
+      "status": "busy",
+      "sessionTitle": "Architect · K01 — Chốt workflow alpha và bộ mẫu tiếng Việt",
+      "teamName": "KnowledgeTree — Nhóm khởi động & kiểm chứng",
+      "busySince": "2026-12-08T15:12:41.036Z"
+    },
+    {
+      "id": "agent-1796742746258-682rgk",
+      "name": "Fixture QA",
+      "role": "qa",
+      "status": "busy",
+      "sessionTitle": "Fixture QA · K01 — Chốt workflow alpha và bộ mẫu tiếng Việt",
+      "teamName": "KnowledgeTree — Nhóm khởi động & kiểm chứng",
+      "busySince": "2026-12-08T15:12:54.197Z"
+    }
+  ],
+  "taskStatus": "in_progress",
+  "validation": [],
+  "startupVerified": true,
+  "applicationCompleted": false,
+  "gatesConfiguredNotYetClaimedPassed": true
+}

@@ -1,0 +1,209 @@
+{
+  "name": "KnowledgeTree — Nhóm khởi động & kiểm chứng",
+  "description": "Multi-agent messaging: coordinator → Product/Architect/Fixture QA chỉ đọc song song → Integrator ghi duy nhất → Final QA độc lập và gate Node thật. Chỉ K01, không tự xây full app.",
+  "maxCycles": 2,
+  "mode": "messaging",
+  "routing": "graph",
+  "closeFinishedStepConsoles": false,
+  "ignoreQuotaRules": false,
+  "followSavedAgents": false,
+  "stepsMayNotAskUser": false,
+  "questionAutoAnswerMinutes": 0,
+  "leadAnswersStepQuestions": false,
+  "leadAnswersRunPauses": false,
+  "runOnce": false,
+  "autoFinalizeIdleMinutes": 0,
+  "runEndAction": "keep",
+  "agentExtraCyclesMax": 0,
+  "runCostBudgetUsd": 0,
+  "callbackAgentId": null,
+  "scope": "project",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "position": {
+        "x": 0,
+        "y": 300
+      }
+    },
+    {
+      "id": "coordinator",
+      "kind": "agent",
+      "role": "fullstack",
+      "customName": "Coordinator",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nVai trò điều phối đầu: kiểm tra repo và kế hoạch đọc được, nêu ranh giới rồi chuyển ngay cho ba nhánh product, architecture, fixture-qa. Không viết code/artifact và không làm thay nhánh. Không gọi agent spawn. team_complete_step với summary/risks rõ để graph fan-out ba nhánh cùng lúc. Các nhánh đều chỉ đọc; Integrator sẽ là người ghi duy nhất.",
+      "readOnly": true,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 180,
+        "y": 300
+      }
+    },
+    {
+      "id": "product",
+      "kind": "agent",
+      "role": "pm",
+      "customName": "Product",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nBạn là nhánh Product CHỈ ĐỌC. Độc lập xây đặc tả alpha workflow gồm 6–10 bước nguồn→ghi chú→cây/liên kết→tìm lại→dự án/task; acceptance Given/When/Then; P0/P1/out-of-scope; câu hỏi và giả định. KHÔNG ghi file. Handoff cho integrator nội dung đủ để tạo docs/product/ALPHA-WORKFLOW.md và K01-HANDOFF.md. Đánh giá rủi ro người dùng, không thiết kế lại stack. Kết thúc team_complete_step kèm bản đề xuất có cấu trúc và đường dẫn dự kiến.",
+      "readOnly": true,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 450,
+        "y": 80
+      }
+    },
+    {
+      "id": "architecture",
+      "kind": "agent",
+      "role": "architect",
+      "customName": "Architect",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nBạn là nhánh Architect CHỈ ĐỌC. Đề xuất bản DỰ THẢO cho 6 loại node, IDs, containment parent_id, edges có kiểu, Task.project_id, revisions, sources/citations và IPC errors/security. Một nơi ghi chuẩn cho mỗi quan hệ, chặn cycle, transaction, import/export giữ bản gốc; làm rõ DB-first không sửa live vault. KHÔNG ghi file, KHÔNG xây sản phẩm. Handoff nội dung đủ cho integrator tạo docs/architecture-draft/DATA-IPC-DRAFT.md; liệt kê điều cần K02 chốt sau workflow. Kết thúc team_complete_step.",
+      "readOnly": true,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 450,
+        "y": 300
+      }
+    },
+    {
+      "id": "fixture-qa",
+      "kind": "agent",
+      "role": "qa",
+      "customName": "Fixture QA",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nBạn là nhánh Fixture QA CHỈ ĐỌC và độc lập với Product/Architect. Thiết kế manifest JSON và bộ mẫu nhân tạo nhỏ (10–20 ca) có tiếng Việt đ/Đ, NFC/NFD, tiêu đề trùng, wikilink mơ hồ, link hỏng, attachment vô hại, query expected results. Thiết kế test behaviors cho validator: manifest/schema sai, file thiếu, đường dẫn thoát root, expected ID không tồn tại phải FAIL; hợp lệ phải PASS. Chưa thể chứng minh import/IME của app. KHÔNG ghi file. Handoff dữ liệu mẫu/cấu trúc/test cases đủ để integrator hiện thực tests/fixtures/knowledge-tree/, tests/kickoff/*.test.mjs, scripts/qa/validate-kickoff.mjs bằng Node built-ins, không dependencies. Kết thúc team_complete_step.",
+      "readOnly": true,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 450,
+        "y": 520
+      }
+    },
+    {
+      "id": "integrator",
+      "kind": "agent",
+      "role": "fullstack",
+      "customName": "Integrator",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nBạn là Integrator, NGƯỜI GHI DUY NHẤT, nhận cả ba handoff. Đọc đủ ba nhánh, đối chiếu rồi tạo docs/product/ALPHA-WORKFLOW.md, docs/product/K01-HANDOFF.md, docs/architecture-draft/DATA-IPC-DRAFT.md, fixtures/manifest tại tests/fixtures/knowledge-tree/, scripts/qa/validate-kickoff.mjs, tests/kickoff/*.test.mjs và docs/coordination/INTEGRATION-REPORT.md. Không ghi ngoài các phạm vi này. Dùng Node built-ins, không install. TDD nghiêm: từng test validator thất bại vì hành vi thiếu → triển khai tối thiểu → chạy pass; bao gồm test từ chối manifest/file/path/expected ID sai, không chỉ kiểm tra file tồn tại. Script validate-kickoff chỉ đọc, có exit code nonzero khi thiếu artifact hoặc fixture invalid, không tạo output cache, không luôn trả 0. Chạy node --test tests/kickoff/*.test.mjs và node scripts/qa/validate-kickoff.mjs, ghi lệnh/output/exit codes thật vào báo cáo. Fixture chỉ chứng minh test harness, KHÔNG tuyên bố app import/IME đã kiểm thử. Không sửa file của điều phối. Khi QA trả rework, sửa đúng phát hiện và chạy lại. team_complete_step với summary, file paths, output, rủi ro.",
+      "readOnly": false,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "final-qa",
+      "kind": "agent",
+      "role": "qa",
+      "customName": "Final QA",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "stepInstructions": "Dự án tại C:\\Users\\Admin\\Documents\\KnowledgeTree. Đọc KE-HOACH-SAN-PHAM.md, KE-HOACH-KHOI-DONG.md và docs/planning/BACKLOG-KHOI-DONG.json. Đây là K01 khởi động, chưa xây ứng dụng. Ngôn ngữ báo cáo tiếng Việt UTF-8. Persona: người tự học Backend để làm dự án. Alpha Windows/local-first/no AI; SQLite canonical và IDs dùng chung là giả định cần nêu rõ. Không sửa kế hoạch gốc, file cấu hình agent, .agentsroom, .claude, .mcp.json, không truy cập credential, cài package, gọi dịch vụ, push remote hoặc khởi động agent/task bên ngoài run. Không giả số đo, không nói app/IME/round-trip đã pass khi chưa có app. Chỉ tự quyết lựa chọn offline có thể đảo ngược và ghi giả định. Dùng team_get_context và currentStep/inboundPayload, gửi handoff có artifact hoặc phương án cụ thể rồi team_complete_step, không chỉ kết thúc lời nói. Không đóng backlog hoặc finalize run; người điều phối sẽ xác minh. Khi cần credential/chi phí/quyết định không đảo ngược, báo needsInput, không tự vượt qua. Mọi fixture là dữ liệu NHÂN TẠO có nhãn.\nBạn là Final QA CHỈ ĐỌC, không tự sửa thứ mình đánh giá. Đọc artifact thật và handoff, chạy độc lập node --test tests/kickoff/*.test.mjs và node scripts/qa/validate-kickoff.mjs. Kiểm tra tiếng Việt/NFC/NFD/đ/Đ, duplicate/ambiguous/broken link expectations, fixtures synthetic, path escape rejection, IDs và một nguồn ghi; đối chiếu workflow/architecture, chỉ rõ gaps. Không lấy lời tự báo hoặc việc file tồn tại làm bằng chứng đạt semantics. Nếu test/gap nghiêm trọng: team_complete_step flags {reviewPassed:false} kèm đường dẫn/lý do tái hiện để quay lại Integrator. Chỉ {reviewPassed:true} khi không còn blocker và lệnh thật pass; runner đo checkPassed riêng bằng checkCommand. Không tuyên bố app đã chạy; không backlog_done/finalize. Nếu hai lượt vẫn fail, để run blocked và báo người điều phối.",
+      "readOnly": true,
+      "ownWorktree": false,
+      "handoffMode": "auto",
+      "ignoreQuotaRules": false,
+      "position": {
+        "x": 1040,
+        "y": 300
+      },
+      "checkCommand": "node scripts/qa/validate-kickoff.mjs",
+      "checkFlag": "checkPassed",
+      "checkSelfRun": true,
+      "checkIdleTimeoutSec": 60,
+      "checkMaxTimeoutSec": 180
+    },
+    {
+      "id": "end",
+      "kind": "end",
+      "label": "K01 — Chờ điều phối xác minh",
+      "position": {
+        "x": 1320,
+        "y": 300
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "coordinator"
+    },
+    {
+      "from": "coordinator",
+      "to": "product"
+    },
+    {
+      "from": "coordinator",
+      "to": "architecture"
+    },
+    {
+      "from": "coordinator",
+      "to": "fixture-qa"
+    },
+    {
+      "from": "product",
+      "to": "integrator"
+    },
+    {
+      "from": "architecture",
+      "to": "integrator"
+    },
+    {
+      "from": "fixture-qa",
+      "to": "integrator"
+    },
+    {
+      "from": "integrator",
+      "to": "final-qa"
+    },
+    {
+      "from": "final-qa",
+      "to": "end",
+      "conditions": [
+        {
+          "flag": "reviewPassed",
+          "equals": true
+        },
+        {
+          "flag": "checkPassed",
+          "equals": true
+        }
+      ],
+      "conditionMode": "all",
+      "label": "Review và gate thật đạt"
+    },
+    {
+      "from": "final-qa",
+      "to": "integrator",
+      "label": "Sửa phát hiện QA (tối đa 2 lượt)"
+    }
+  ],
+  "view": "structure"
+}
